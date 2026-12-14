@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Weblance CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">V</div><div><b>EBLANCE</b><small>PERSONAL CRM</small></div></div>
+  <button class="new-lead-btn" id="newLeadBtn"><span>＋</span> Novo lead</button>
+  <nav>
+    <button class="nav-item active" data-page="dashboard"><i>⌂</i><span>Dashboard</span></button>
+    <button class="nav-item" data-page="pipeline"><i>▦</i><span>Pipeline</span></button>
+    <button class="nav-item" data-page="signatures"><i>↻</i><span>Assinaturas</span></button>
+    <button class="nav-item" data-page="trades"><i>◈</i><span>Trading</span></button>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-item" id="syncBtn"><i>☁</i><span>Sincronizar</span></button>
+    <button class="nav-item" id="themeBtn"><i>◐</i><span>Modo claro</span></button>
+  </div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="title-area"><button class="mobile-menu" id="mobileMenu">☰</button><div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Visão geral da sua operação.</p></div></div><div class="top-actions"><button class="icon-btn" id="refreshBtn">↻</button><button class="avatar">GA</button></div></header>
+
+<section class="page active" id="page-dashboard">
+  <div class="toolbar"><div class="period-tabs" id="periodTabs"><button data-period="7">7 dias</button><button data-period="30" class="active">30 dias</button><button data-period="90">90 dias</button><button data-period="365">1 ano</button><button data-period="all">Tudo</button></div><div class="custom-period"><input type="date" id="dateFrom"><span>até</span><input type="date" id="dateTo"><button id="applyDate">Aplicar</button></div></div>
+  <div class="stats-grid">
+    <article class="stat-card accent-blue"><span>Receita realizada</span><strong id="kpiRevenue">R$ 0,00</strong><small>projetos finalizados</small></article>
+    <article class="stat-card accent-purple"><span>Setup recebido</span><strong id="kpiSetup">R$ 0,00</strong><small>conforme modelo de cobrança</small></article>
+    <article class="stat-card accent-green"><span>Assinaturas ativas</span><strong id="kpiSubs">R$ 0,00/mês</strong><small id="kpiSubCount">0 clientes ativos</small></article>
+    <article class="stat-card accent-gold"><span>Possíveis ganhos</span><strong id="kpiPotential">R$ 0,00</strong><small>negociação + contrato</small></article>
+  </div>
+  <div class="stats-grid mini"><article class="mini-card"><span>Vendas</span><strong id="kpiSales">0</strong></article><article class="mini-card"><span>Leads ativos</span><strong id="kpiLeads">0</strong></article><article class="mini-card"><span>Follow-ups</span><strong id="kpiFollowups">0</strong></article><article class="mini-card"><span>Win rate</span><strong id="kpiWinrate">0%</strong></article></div>
+  <div class="charts-grid"><article class="panel chart-panel"><div class="panel-head"><div><h2>Receita por período</h2><p>Projetos finalizados</p></div></div><canvas id="revenueChart"></canvas></article><article class="panel"><div class="panel-head"><div><h2>Planos mais vendidos</h2><p>Clientes finalizados</p></div></div><div id="planChart" class="bar-chart"></div></article></div>
+  <div class="charts-grid"><article class="panel"><div class="panel-head"><div><h2>Serviços</h2><p>Distribuição dos projetos</p></div></div><div id="serviceChart" class="bar-chart"></div></article><article class="panel"><div class="panel-head"><div><h2>Próximos follow-ups</h2><p>O que precisa da sua atenção</p></div><button class="text-btn" data-go="pipeline">Ver todos</button></div><div id="followupList" class="compact-list"></div></article></div>
+</section>
+
+<section class="page" id="page-pipeline">
+  <div class="pipeline-toolbar"><div class="search-wrap"><span>⌕</span><input class="search" id="leadSearch" placeholder="Pesquisar cliente, empresa ou telefone..."></div><select id="pipelineFilter"><option value="all">Todas as etapas</option></select><button class="primary-btn" id="pipelineNewBtn">＋ Novo lead</button></div>
+  <div class="mobile-stage-tabs" id="mobileStageTabs"></div>
+  <div class="kanban" id="kanban"></div>
+</section>
+
+<section class="page" id="page-signatures">
+  <div class="toolbar simple"><div><h2>Assinaturas</h2><p>Controle da recorrência e do status de cada cliente.</p></div><select id="signatureFilter"><option value="all">Todas</option><option value="active">Ativas</option><option value="paused">Pausadas</option><option value="ending">Encerrando em 30 dias</option><option value="expired">Encerradas</option></select></div>
+  <div class="signature-summary"><div class="stat-card accent-green"><span>MRR ativo</span><strong id="mrr">R$ 0,00</strong></div><div class="stat-card"><span>Assinaturas ativas</span><strong id="activeSubCount">0</strong></div><div class="stat-card"><span>Próximo encerramento</span><strong id="nextExpiry">—</strong></div></div>
+  <div class="table-wrap panel"><table><thead><tr><th>Cliente</th><th>Plano</th><th>Mensalidade</th><th>Início</th><th>Encerramento</th><th>Status</th><th>Ações</th></tr></thead><tbody id="signatureTable"></tbody></table></div>
+</section>
+
+<section class="page" id="page-trades">
+  <div class="toolbar simple"><div><h2>Trading dashboard</h2><p>Acompanhe performance em dólar e real.</p></div><button class="primary-btn" id="newTradeBtn">＋ Registrar trade</button></div>
+  <div class="trade-filter-row"><div class="period-tabs" id="tradePeriodTabs"><button data-trade-period="30" class="active">30 dias</button><button data-trade-period="90">90 dias</button><button data-trade-period="365">1 ano</button><button data-trade-period="all">Tudo</button></div><div class="currency-switch" id="currencySwitch"><button class="active" data-currency="BRL">R$ BRL</button><button data-currency="USD">$ USD</button></div></div>
+  <div class="stats-grid trade-kpis">
+    <article class="stat-card accent-green"><span>Resultado líquido</span><strong id="tradeNet">R$ 0,00</strong><small id="tradeNetUsd">$0.00</small></article>
+    <article class="stat-card accent-blue"><span>Taxa de win</span><strong id="tradeWinrate">0%</strong><small id="tradeWinsLosses">0 wins · 0 losses</small></article>
+    <article class="stat-card accent-purple"><span>Aproveitamento</span><strong id="tradeEfficiency">0%</strong><small>ganhos ÷ ganhos + perdas</small></article>
+    <article class="stat-card accent-gold"><span>Profit factor</span><strong id="tradeProfitFactor">0.00</strong><small>lucro bruto ÷ perda bruta</small></article>
+  </div>
+  <div class="stats-grid mini trade-mini"><article class="mini-card"><span>Operações</span><strong id="tradeCount">0</strong></article><article class="mini-card"><span>Média win</span><strong id="tradeAvgWin">R$ 0</strong></article><article class="mini-card"><span>Média loss</span><strong id="tradeAvgLoss">R$ 0</strong></article><article class="mini-card"><span>Maior perda</span><strong id="tradeWorst">R$ 0</strong></article></div>
+  <div class="charts-grid"><article class="panel chart-panel"><div class="panel-head"><div><h2>Curva de resultado</h2><p>Performance acumulada no período</p></div></div><canvas id="tradeChart"></canvas></article><article class="panel"><div class="panel-head"><div><h2>Resultado por ativo</h2><p>Onde você mais ganha/perde</p></div></div><div id="assetChart" class="bar-chart"></div></article></div>
+  <div class="table-wrap panel"><div class="table-title"><div><h2>Operações</h2><p>Edite ou exclua qualquer registro.</p></div></div><table><thead><tr><th>Data</th><th>Ativo</th><th>Resultado USD</th><th>Resultado BRL</th><th>Estratégia</th><th>Ações</th></tr></thead><tbody id="tradeTable"></tbody></table></div>
+</section>
+</main></div>
+
+<!-- LEAD MODAL -->
+<div class="modal-backdrop" id="leadModal"><form class="modal large" id="leadForm"><div class="modal-head"><div><h2 id="leadModalTitle">Novo lead</h2><p>Cliente, projeto, cobrança, assinatura e follow-up.</p></div><button type="button" class="close" data-close="leadModal">×</button></div><input type="hidden" id="leadId"><div class="form-grid">
+<label>Nome *<input id="leadName" required></label><label>Empresa<input id="leadCompany"></label><label>Telefone<input id="leadPhone" placeholder="5511999999999"></label><label>E-mail<input id="leadEmail" type="email"></label><label>Etapa<select id="leadStatus"></select></label><label>Serviço<input id="leadService" placeholder="Landing Page, Site, Sistema..."></label><label>Plano<select id="leadPlan"><option>Weblance Beginner</option><option>Weblance Standard</option><option>Weblance Platinum</option><option>Weblance Black</option><option>Weblance Deluxe</option></select></label><label>Valor do projeto (R$)<input id="leadProjectValue" type="number" min="0" step="0.01"></label><label>Modelo de pagamento<select id="leadPayment"><option value="setup">Com setup — 50% + 50%</option><option value="full">s/setup — 100% do projeto</option></select></label><label>Valor da assinatura (R$/mês)<input id="leadSubscription" type="number" min="0" step="0.01"></label><label>Status da assinatura<select id="leadSubStatus"><option value="active">Ativa</option><option value="paused">Pausada</option><option value="ended">Encerrada</option></select></label><label>Início da assinatura<input id="leadSubStart" type="date"></label><label>Encerramento da assinatura<input id="leadSubEnd" type="date"></label><label>Próximo follow-up<input id="leadFollowup" type="date"></label><label>Data do lead<input id="leadDate" type="date"></label><label class="full">Observações<textarea id="leadNotes" rows="4"></textarea></label></div><div class="deluxe-note" id="deluxeNote">💎 Deluxe: valor do projeto e da assinatura são definidos individualmente por cliente.</div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="leadModal">Cancelar</button><button class="primary-btn">Salvar lead</button></div></form></div>
+
+<!-- TRADE MODAL -->
+<div class="modal-backdrop" id="tradeModal"><form class="modal" id="tradeForm"><div class="modal-head"><div><h2 id="tradeModalTitle">Novo trade</h2><p>Resultado da operação em USD e BRL.</p></div><button type="button" class="close" data-close="tradeModal">×</button></div><input type="hidden" id="tradeId"><div class="form-grid"><label>Data<input id="tradeDate" type="date" required></label><label>Ativo<input id="tradeAsset" placeholder="EUR/USD, AAPL..." required></label><label>Resultado USD<input id="tradeUsd" type="number" step="0.01" placeholder="-25.50"></label><label>Resultado BRL<input id="tradeBrl" type="number" step="0.01" placeholder="-140.00"></label><label>Estratégia<input id="tradeStrategy" placeholder="S/R, LTA/LTB..."></label><label>Observação<input id="tradeNote"></label></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="tradeModal">Cancelar</button><button class="primary-btn">Salvar trade</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
